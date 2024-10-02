@@ -2,135 +2,157 @@
 
 .. ....... ........ ........ ....... .. ........... ...... .... .. ...... ..... .. ..... .... ........ ... ...... . ... .... .. ......... ........... .... .... ........ .. .... . ..... ....... .... ... ........ .... ............ .. ... ... ....... .. ...... .... ... .... ....... .. ..... ... .... ....... ... ....... ......... ..... .......... ....... ..... ....... ... ....... ... ....... ..... ..... .... . ........ .. ... ..... ......... .. ........ ..... ....... .......... .......... ... ........ .. ... ..... .. ........ ..... .......... .... ... ...... .. .....
 
-## CONFIGURATION MANAGEMENT PROCESS
+## SOFTWARE CONFIGURATION MANAGEMENT PROCESS
 
-The configuration management process is intended to provide the ability to consistently replicate the configuration item, regenerate the information if necessary and modify the configuration item in a controlled fashion if modification is necessary. This section describes the objectives for hardware configuration management and activities that support those objectives.
+This section discusses the objectives and activities of the software configuration management (SCM process. The SCM process is applied as defined by the software planning process (section 4) and the Software Configuration Management Plan (subsection 11.4). Outputs of the SCM process are recorded in Software Configuration Management Records (subsection 11.18) or in other software life cycle data.
 
-### Configuration Management Objectives
+Table A-8 of Annex A is a summary of the objectives and outputs of the SCM process.
 
-The objectives of the configuration management process are:
+### Software Configuration Management Process Objectives
 
-1. Configuration items are uniquely identified and documented.
-2. Consistent and accurate replication of configuration items is ensured.
-3. A controlled method of identifying and tracking modification to configuration items is provided.
+The SCM process, working in cooperation with the other software life cycle processes, assists in satisfying general objectives to:
 
-### Configuration Management Activities
+   a. Provide a defined and controlled configuration of the software throughout the software life cycle.
+   b. Provide the ability to consistently replicate the Executable Object Code for software manufacture or to regenerate it in case of a need for investigation or modification.
+   c. Provide control of process inputs and outputs during the software life cycle that ensures consistency and repeatability of process activities.
+   d. Provide a known point for review, assessing status, and change control by control of configuration items and the establishment of baselines.
+   e. Provide controls that ensure problems receive attention and changes are recorded, approved, and implemented.
+   f. Provide evidence of approval of the software by control of the outputs of the software life cycle processes.
+   g. Aid the assessment of the software product compliance with requirements.
+   h. Ensure that secure physical archiving, recovery and control are maintained for the configuration items. The objectives for SCM are independent of software level. However, two categories of software life cycle data may exist based on the SCM controls applied to the data (subsection 7.3).
 
-Guidance for the configuration management activities includes:
+### Software Configuration Management Process Activities
 
-1. Configuration items should be uniquely identified, documented and controlled. This may include, but is not limited to, hardware, design representations of hardware, tools or other data items used for certification credit and baselines.
-2. Baselines should be established.
-3. Problems should be uniquely identified, tracked and reported.
-4. Change control and traceability of changes should be maintained. This requires that life cycle data identified in the plans should be secure and retrievable.
-5. Archiving, retrieval and release of configuration items should be controlled.
+The SCM process includes the activities of configuration identification, change control, baseline establishment, and archiving of the software product, including the related software life cycle data. The following guidelines define the objectives for each SCM process activity. The SCM process does not stop when the software product is accepted by the certification authority, but continues throughout the service life of the airborne system or equipment.
 
-Various methods may be used to satisfy configuration management objectives and activities and the following paragraphs provide guidance on activities that may be used as an acceptable method.
+#### Configuration Identification.
 
-#### Configuration Identification
+The objective of the configuration identification activity is to label unambiguously each configuration item (and its successive versions) so that a basis is established for the control and reference of configuration items. Guidance includes:
 
-The purpose of the configuration identification activity is to label unambiguously each configuration item so that a basis is established for the control and reference of configuration items.
+   a. Configuration identification should be established for the software life cycle data.
 
-Guidance includes:
+   b. Configuration identification should be established for each configuration item, for each separately controlled component of a configuration item, and for combinations of configuration items that comprise a software product.
 
-1. Configuration identification should be established for data items.
+   c. Configuration items should be configuration-identified prior to the implementation of change control and traceability data recording.
 
-2. Configuration identification should be established for each configuration item, for each separately controlled component of a configuration item and for combinations of configuration items that make up a product consistent with the plans agreed to by the certification authority.
+   d. A configuration item should be configuration-identified before that item is used by other software life cycle processes, referenced by other software life cycle data, or used for software manufacture or software loading.
 
-Note: The detail to which components, such as ASICs, configured PLDs, printed circuit boards and black boxes, are identified is determined by the Configuration Management Plan.
+   e. If the software product identification cannot be determined by physical examination (for example, part number plate examination), then the Executable Object Code should contain configuration identification which can be accessed by other parts of the airborne system or equipment. This may be applicable for field-loadable software (subsection 2.5).
 
-3. Configuration identification should be established for COTS components and previously developed hardware items before they are used in a baseline.
+#### Baselines and Traceability
 
-4. Configuration identification should be established for each configuration item before it is used in a new baseline, referenced by other data items or used for product manufacturing.
+The objective of baseline establishment is to define a basis for further software life cycle process activity and allow reference to. control of, and traceability between configuration items. Guidance includes:
 
-#### Baseline Establishment
+   a. Baselines should be established for configuration items used for certification credit. (Intermediate baselines may be established to aid in controlling software life cycle process activities.)
 
-The purpose of baseline establishment is to define a basis for further activities and allow reference to, control of and traceability between configuration items.
+   b. A software product baseline should be established for the software product and defined in the Software Configuration Index (subsection II. 16).
 
-Guidance includes:
+   Note: User-modifiable software is not included in the software product baseline, except for its associated protection and boundary components. Therefore, modifications may be made to user-modifiable software without affecting the configuration identification of the software product baseline.
 
-1. Baselines should be established for configuration items used for certification credit.
+   c. Baselines should be established in controlled software libraries (physical, electronic, or other) to ensure their integrity. Once a baseline is established, it should be protected from change.
 
-Note: Intermediate baselines may be established to aid in controlling hardware activities.
+   d. Change control activities should be followed to develop a derivative baseline from an established baseline.
 
-2. Once a baseline is established it should be subject to change control procedures.
+   e. A baseline should be traceable to the baseline from which it was derived, if certification credit is sought for software life cycle process activities or data associated with the development of the previous baseline.
 
-3. Change control guidance should be followed when developing a derivative baseline from an established baseline.
+   f. A configuration item should be traceable to the configuration item from which it was derived, if certification credit is sought for software life cycle process activities or data associated with the development of the previous configuration item.
 
-4. If in developing a new baseline, certification credit is sought for activities or data associated with design of a previous baseline, this new baseline should be traceable to the previous baseline from which it was derived.
-
-Note: The baseline may be a configuration item, a previously certified hardware item or a COTS component.
+   g. A baseline or configuration item should be traceable either to the output it identifies or to the process with which it is associated.
 
 #### Problem Reporting, Tracking and Corrective Action
 
-The purpose of problem reporting, tracking and corrective action is to record problems and ensure correct disposition and resolution. Problems may include non-compliance with plans and standards, deficiencies of life cycle process outputs, anomalous behavior of products, and inadequacy or deficiency of tools and technology processes. Problem reporting should be implemented no later than the establishment of the baseline from which certification credit is to be obtained.
+The objective of problem reporting, tracking and corrective action is to record process non-compliance with software plans and standards, to record deficiencies of outputs of software life cycle processes, to record anomalous behavior of software products, and to ensure resolution of these problems.
+
+Note: Software life cycle process and software product problems may be recorded in separate problem reporting systems.
 
 Guidance includes:
 
-1. Each reported problem should be covered by a problem report.
-2. Problem reporting should identify the configuration of the affected configuration items.
-3. Problem reports that require corrective action should invoke the change control activity.
-4. All closed problem reports should include a description of action taken to close the problem report including the completion of data item changes that were needed to implement a corrective action.
-5. Not all problem reports have to be closed in order to obtain certification, however, all problem reports should be evaluated and those that are determined to have safety or certification impact should be closed.
-6. The problem reporting system should track the status of problem reports, including their approval and disposition.
+   a. A problem report should be prepared that describes the process non-compliance with plans, output deficiency, or software anomalous behavior, and the corrective action taken, as defined in subsection 11.17.
 
-#### Change Control
+   b. Problem reporting should provide for configuration identification of affected configuration item(s) or definition of affected process activities, status reporting of problem reports, and approval and closure of problem reports.
 
-The purpose of the change control activity is to ensure the recording, evaluation, resolutionand approval of changes. Change control should be implemented in compliance with the configuration management plan and should be started no later than the establishment of the baseline from which certification credit is to be obtained.
+   c. Problem reports that require corrective action of the software product or outputs of software life cycle processes should invoke the change control activity.
 
-Guidance includes:
+   Note: The problem reporting and change control activities are related.
 
-1. Change control should preserve the integrity of the configuration items by providing protection against unauthorized change.
+#### Change Control.
 
-2. Change control should ensure that a change is assessed to determine whether or not the configuration identity needs to be updated.
+The objective of the change control activity is to provide for recording, evaluation, resolution and approval of changes throughout the software life cycle. Guidance includes:
 
-3. Changes to configuration items under change control should be recorded, approved, and tracked. Approval authority is defined in the configuration management plan.
+   a. Change control should preserve the integrity of the configuration items and baselines by providing protection against their change.
+   b. Change control should ensure that any change to a configuration item requires a change to its configuration identification.
+   c. Changes to baselines and to configuration items under change control should be recorded, approved, and tracked. Problem reporting is related to change control, since resolution of a reported problem may result in changes to configuration items or baselines. Note: It is generally recognized that early implementation of change control assists the control and management of software life cycle process activities.
+   d. Software changes should be traced to their origin and the software life cycle processes repeated from the point at which the change affects their outputs. For example, an error discovered at hardware/software integration, that is shown to result from an incorrect design, should result in design correction, code correction and repetition of the associated integral process activities.
+   e. Throughout the change activity, software life cycle data affected by the change should be updated and records should be maintained for the change control activity. The change control activity is aided by the change review activity.
 
-Note 1: Problem reporting is related to change control, since resolution of a reported problem may result in changes to configuration items.
+#### Change Review
 
-Note 2: It is generally recognized that early implementation of change control assists the control and management of process activities.
+The objective of the change review activity is to ensure problems and changes are assessed, approved or disapproved, approved changes are implemented, and feedback is provided to affected processes through problem reporting and change control methods defined during the software planning process. The change review activity should include:
 
-4. Change control should ensure traceability of changes to the reason for the change.
+   a. Confirmation that affected configuration items are configuration identified.
+   b. Assessment of the impact on safety-related requirements with feedback to the system safety assessment process.
+   c. Assessment of the problem or change, with decisions for action to be taken.
+   d. Feedback of problem report or change impact and decisions to affected processes.
 
-5. Change control should ensure that the impact of the change is assessed to determine the effect of the change on the outputs of the processes and that the output data is updated.
+#### Configuration Status Accounting
 
-Note 1: Some or all of the activities of the processes may need to be repeated from the point at which their outputs are affected.
+The objective of the status accounting activity is to provide data for the configuration management of software life cycle processes with respect to configuration identification, baselines, problem reports, and change control. The status accounting activity should include:
 
-Note 2: It should be recognized that a change to the manufacturing tools, technology processes or external components may impact the design.
+   a. Reporting on configuration item identification, baseline identification, problem report status, change history, and release status.
 
-6. Change control should ensure that feedback is provided to affected processes.
+   b. Definition of the data to be maintained and the means of recording and reporting status of this data.
 
-#### Release, Archive and Retrieve
+#### A rchive, Retrieval and Release
 
-The purpose of the release activity is to place data items under configuration management control to ensure that only authorized data is used in other activities. The purpose of the archive and retrieve activity is to ensure that data items associated with the product can be retrieved in case of a need to duplicate, regenerate, re-test or modify the product.
+The objective of the archive and retrieval activity is to ensure that the software life cycle data associated with the software product can be retrieved in case of a need to duplicate, regenerate, retest or modify the software product. The objective of the release activity is to ensure that only authorized software is used, especially for software manufacturing, in addition to being archived and retrievable. Guidance includes:
 
-Guidance includes:
+   a. Software life cycle data associated with the software product should be retrievable from the approved source (for example, the developing organization or company).
 
-1. Configuration items should be identified and released prior to use for manufacture and the authority for their release should be established.
+   b. Procedures should be established to ensure the integrity of the stored data (regardless of medium of storage) by:
 
-2. Data items associated with the product should be retrievable from an approved source, such as the developing organization or company.
+      (1) Ensuring that no unauthorized changes can be made.
 
-Note: Change control data and problem report data are part of the data items.
+      (2) Selecting storage media that minimize regeneration errors or deterioration.
 
-3. Data retention procedures should be available to satisfy airworthiness requirements and enable modifications.
+      (3) Exercising and/or refreshing archived data at a frequency compatible with the storage life of the medium.
 
-4. Procedures should be established to ensure the integrity of the stored data for as long as required by the certification authorities by:
+      (4) Storing duplicate copies in physically separate archives that minimize the risk of loss in the event of a disaster.
 
-   a. Ensuring that no unauthorized changes are made.
+   c. The duplication process should be verified to produce accurate copies, and procedures should exist that ensure error-free copying of the Executable Object Code.
 
-   b. Selecting storage media.
+   d. Configuration items should be identified and released prior to use for software manufacture and the authority for their release should be established. As a minimum, the components of the software product loaded into the airborne system or equipment (which includes the Executable Object Code and may also include associated media for software loading) should be released. Note: Release is generally also required for the data that defines the approved software for loading into the airborne system or equipment. Definition of that data is outside the scope of this document, but may include the Software Configuration Index.
 
-   c. Maintaining availability of stored data. For example, by exercising or refreshing archived data at a frequency compatible with the storage life of the medium.
+   e. Data retention procedures should be established to satisfy airworthiness requirements and enable software modifications.
 
-   d. Ensuring that a single event that can cause irretrievable loss of archived data is unlikely. For example, by storing duplicate copies in physically separate archives.
+   Note: Additional data retention considerations may include items such as business needs and future certification authority reviews, which are outside the scope of this document.
+
+#### Software Load Control
+
+The objective of the software load control activity is to ensure that the Executable Object Code is loaded into the airborne system or equipment with appropriate safeguards. Software load control refers to the process by which programmed instructions and data are transferred from a master memory device into the airborne system or equipment. For example, methods may include (subject to approval by the certification authority) the installation of factory per-programmed memory devices or in situ re-programming of the airborne system or equipment using a field loading device. Whichever method is used, software load control should include:
+
+   a. Procedures for part numbering and media identification that identify software configurations that are intended to be approved for loading into the airborne system or equipment.
+
+   b. Whether the software is delivered as an end item or is delivered installed in the airborne system or equipment, records should be kept that confirm software compatibility with the airborne system or equipment hardware.
+
+   Note: Additional guidance on software load control is provided in subsection 2.5.
+
+#### Software Life Cycle Environment Control
+
+The objective of software fife cycle environment control is to ensure that the tools used to produce the software are identified, controlled, and retrievable. The software life cycle environment tools are defined by the software planning process and identified in the Software Life Cycle Environment Configuration Index (subsection 11.15). Guidance includes:
+
+   a. Configuration identification should be established for the Executable Object Code (or equivalent) of the tools used to develop, control, build, verify, and load the software.
+   b. The SCM process for controlling qualified tools, should comply with the objectives associated with Control Category I or 2 data (subsection 7.3), as specified in paragraph 12.2.3, item b.
+   c. Unless 7.2.9 item b applies, the SCM process for controlling the Executable Object Code (or equivalent) of tools used to build and load the software (for example, compilers, assemblers, linkage editors) should comply with the objectives associated with Control Category 2 data, as a minimum.
 
 ### Data Control Categories
 
-Two categories associated with the configuration management of data items are defined: hardware control category 1 (HC1) and hardware control category 2 (HC2). Specifying two categories allows a less stringent configuration control for certain data items. HC1 requires all configuration management activities to be performed while HC2 is less restrictive. Data items classified as HC2 are not expected to change incrementally, but will be superceded by new data.
+Software life cycle data can be assigned to one of two categories: Control Category 1 (CC1) and Control Category 2 (CC2). These categories are related to the configuration management controls placed on the data. Table 7-1 defines the set of SCM process objectives associated with each control category, where · indicates that the objectives apply for software life cycle data of that category.
 
-Table 7-1 defines the configuration management activities that are to be performed under HC1 and HC2. For example, Table 7-1 shows that data items identified in Appendix A, Table A-1 as HC2 need to be retrievable but do not need to be released. Additionally, Table 7-1 shows that any HC1 data item will have a baseline.
+The tables of Annex A specify the control category for each software life cycle data item, by software level. Guidance for data control categories includes:
 
-Appendix A identifies the control category for each data item as a function of hardware design assurance level. For example, in Table A-1 , HC1 applies to hardware requirements for all assurance levels while HC2 applies to hardware review and analysis results for all assurance levels.
-
+   a. The SCM process objectives for software life cycle data categorized as CC should be applied according to Table 7-1.
+   b. The SCM process objectives for software life cycle data categorized as C should be applied according to Table 7-1 as a minimum.
+   
 .. ....... ........ ........ ....... .. ........... ...... .... .. ...... ..... .. ..... .... ........ ... ...... . ... .... .. ......... ........... .... .... ........ .. .... . ..... ....... .... ... ........ .... ............ .. ... ... ....... .. ...... .... ... .... ....... .. ..... ... .... ....... ... ....... ......... ..... .......... ....... ..... ....... ... ....... ... ....... ..... ..... .... . ........ .. ... ..... ......... .. ........ ..... ....... .......... .......... ... ........ .. ... ..... .. ........ ..... .......... .... ... ...... .. .....
 
 ## LANGUAGES
